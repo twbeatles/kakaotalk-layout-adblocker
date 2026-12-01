@@ -12,6 +12,13 @@
 
 기존의 번거롭고 시스템에 위험을 주는 광고 차단 방식(`hosts` 파일 수정, DNS 캐시 변조, AdFit 레지스트리 조작, 패킷 감청, 타 프로세스 메모리 패치)을 **전혀 사용하지 않습니다.** 순수 **Windows 표준 Win32 API를 통한 윈도우 레이아웃 재계산 및 광고 창 은닉**만으로 동작하여 정상 UI를 보호하는 클래스·제목·PID 가드를 적용합니다. 버전별 지원 범위는 [실측 기록](docs/testing/COMPATIBILITY_EVIDENCE.md)을 확인하세요.
 
+> [!IMPORTANT]
+> **적용 대상 버전 안내 — 기존(구버전) vs 신규 통합(Qt6) 버전**
+> - 2026년 11월 19일부터 카카오 공식 홈페이지의 윈도우판 카카오톡 다운로드가 2026년 6월 베타로 선보인 **최신 버전(Qt6 기반, `KakaoTalkUI.exe`)**으로 단일 통합되었습니다 ([관련 보도](https://www.today-marketing.com/news/view.php?no=1343)).
+> - **본 프로그램(`KakaoTalk Layout AdBlocker v11`)**은 **기존 Win32 기반 카카오톡(다운로드 통합 이전 과거/구버전 `KakaoTalk.exe`, 실측 기준 `26.5.0.5163` · `26.8.2.5324`)** 전용입니다. 이미 구버전을 설치해 사용 중인 경우 해당 버전을 계속 유지하면서 본 프로그램으로 하단·리치팝 계열 광고를 차단할 수 있습니다.
+> - **신규 통합 버전(또는 기존 Qt6 베타 버전, `KakaoTalkUI.exe`)**을 사용 중이시라면 전용 신규 프로젝트인 👉 **[KakaoTalk Qt6 AdBlocker](https://github.com/twbeatles/kakaotalk-qt6-adblocker)**를 이용해 주세요.
+> - **내 카카오톡 버전 1초 확인법**: 작업 관리자(`Ctrl + Shift + Esc`)에서 프로세스 이름이 **`KakaoTalk.exe`**면 **본 프로그램**, **`KakaoTalkUI.exe`**면 **[KakaoTalk Qt6 AdBlocker](https://github.com/twbeatles/kakaotalk-qt6-adblocker)**를 사용하면 됩니다.
+
 순수 Rust 네이티브(`kakao-adblock-rs`)로 동작하며, 카카오톡이 켜진 유휴 상태에서 **CPU 코어 1개 기준 약 0.16%(8코어 PC 전체 기준 약 0.02%)** 를 사용한 이전 측정 기록이 있습니다([측정 조건](BENCHMARK.md)). 현재 개선 런타임의 CPU 사용량은 별도 재측정이 필요합니다. **관리자 권한(UAC)이 필요 없어 회사 업무용 PC에서도 안심하고 사용**할 수 있습니다.
 
 ---
@@ -361,6 +368,11 @@ KakaoTalkLayoutAdBlocker_v11.exe --check-update
 ### Q7. 시작프로그램 등록 후 재부팅 시 실행되지 않을 때
 - v11.1.3부터 로그온 직후 트레이 준비 지연, 옮긴 EXE 경로, Windows 시작 앱 비활성화 상태를 자동으로 감지하여 복구합니다. 앱을 한 번 실행해 두면 레지스트리 경로가 현재 위치로 갱신됩니다.
 - 그래도 동작하지 않는다면 `작업 관리자` → `시작 앱`에서 `KakaoTalkAdBlockerLayout`이 **사용**으로 켜져 있는지 확인하세요.
+
+### Q8. 2026년 11월 통합된 최신 카카오톡에도 적용되나요, 아니면 기존(구버전)에 적용되나요?
+- **답변**: **본 프로그램**은 **기존(구버전) 윈도우용 카카오톡(`KakaoTalk.exe`, 실측 기준 `26.5.0.5163` · `26.8.2.5324`)**에 적용 가능하며, **신규 통합(Qt6 기반, `KakaoTalkUI.exe`) 버전**에는 전용 프로젝트인 **[KakaoTalk Qt6 AdBlocker](https://github.com/twbeatles/kakaotalk-qt6-adblocker)**를 사용하셔야 합니다.
+- **배경**: 2026년 11월 19일부터 카카오 공식 홈페이지의 윈도우판 다운로드가 지난 6월 베타로 공개된 **최신 버전(Qt6 기반)**으로 통합되었으나, 이미 구버전을 설치한 이용자는 기존 버전을 계속 사용할 수 있으며 구버전에도 동일한 메인창 하단·리치팝 광고 지면이 유지됩니다 ([투데이마케팅 기사](https://www.today-marketing.com/news/view.php?no=1343)).
+- **구별 방법**: `Ctrl + Shift + Esc`(작업 관리자)에서 실행 중인 프로세스 이름이 **`KakaoTalk.exe`**이면 본 프로그램, **`KakaoTalkUI.exe`**이면 [KakaoTalk Qt6 AdBlocker](https://github.com/twbeatles/kakaotalk-qt6-adblocker)를 설치해 주세요.
 
 ---
 
