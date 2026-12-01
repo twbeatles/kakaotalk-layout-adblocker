@@ -1,5 +1,15 @@
 # Changelog
 
+## 11.1.15 - 2026-12-01
+
+의존성 보안·패치 업데이트 및 지원 버전 안내 정비 릴리스. 광고 판정 규칙·알고리즘은 바꾸지 않았다.
+
+### 변경
+- **보안 취약점 수정 (`rust/Cargo.lock`)**: `cookie 0.18.2→0.18.3` (RUSTSEC-2026-0594), `curve25519-dalek 5.0.0→5.1.0` (RUSTSEC-2026-0620), `url 2.5.8→2.5.9` (RUSTSEC-2026-0592) 갱신.
+- **Rust 호환 의존성 일괄 업데이트 (`rust/Cargo.lock`, 46건)**: `ureq 3.4.2→3.5.2`, `ureq-proto 0.6.5→0.7.1`, `rustls-webpki 0.103.16→0.103.17`, `rustls-pki-types 1.15.1→1.16.0`, `webpki-roots 1.0.10→1.0.12`, `sha2 0.11.1→0.11.3`, `clap 4.6.7→4.6.10`, `flate2 1.1.10→1.1.11`, `zlib-rs 0.6.8→0.6.9`, `zeroize 1.9.1→1.9.2` 등 호환 마이너·패치 버전 갱신. (`windows 0.62.2`는 `0.100+` 대대적 API 재편으로 인해 유지)
+- **CI/보안 감사·코드 품질**: 일일 `security-audit` 워크플로 및 로컬 `cargo audit` / `cargo machete` 게이트, 스크립트 Ruff S1-S3/S5 정비 반영.
+- **문서**: `README.md`에 기존 Win32 구버전(`KakaoTalk.exe`) 지원 안내와 신규 통합 Qt6 버전(`KakaoTalkUI.exe`) 전용 [KakaoTalk Qt6 AdBlocker](https://github.com/twbeatles/kakaotalk-qt6-adblocker) 링크 추가.
+
 ## 11.1.14 - 2026-10-23
 
 - 보안: `rustls-webpki`를 `0.103.16`으로 갱신해 RUSTSEC-2026-0382 인증서 검증 취약점을 수정했다. 의존성은 workspace lockfile에서만 갱신했다.
